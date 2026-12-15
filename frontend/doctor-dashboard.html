@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7fb;
+            color: #263746;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #087f8c;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar h3 {
+            font-size: 13px;
+            margin-bottom: 15px;
+            color: #d5f1f2;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 14px;
+            margin-bottom: 10px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #056773;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #087f8c;
+            font-size: 28px;
+        }
+
+        .topbar p {
+            color: #718096;
+            margin-top: 7px;
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid #087f8c;
+        }
+
+        .welcome-card h2 {
+            color: #087f8c;
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            color: #718096;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 18px;
+            color: #263746;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .profile-card p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .profile-card h3 {
+            color: #087f8c;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        /* APPOINTMENTS */
+
+        .appointments {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .refresh-btn {
+            background: #087f8c;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .refresh-btn:hover {
+            background: #056773;
+        }
+
+        .appointment-message {
+            color: #718096;
+            padding: 15px 0;
+        }
+
+        .appointment-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .appointment-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .appointment-card h3 {
+            color: #087f8c;
+            margin-bottom: 12px;
+        }
+
+        .appointment-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .appointment-details p {
+            color: #526273;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #edf2f7;
+            margin: 5px 0 12px;
+        }
+
+        .appointment-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .approve-btn {
+            background: #16834a;
+        }
+
+        .cancel-btn {
+            background: #d64545;
+        }
+
+        .complete-btn {
+            background: #087f8c;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .logout-btn {
+            background: #ffffff;
+            color: #087f8c;
+            border: 1px solid #087f8c;
+            padding: 11px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #e6f5f6;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .profile-grid,
+            .appointment-details {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">CarePlus Hospital</div>
+
+        <h3>Doctor Menu</h3>
+
+        <a href="#overview" class="nav-link active">Dashboard</a>
+        <a href="#profile" class="nav-link">My Profile</a>
+        <a href="#appointments" class="nav-link">Appointments</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Doctor Dashboard</h1>
+                <p>Welcome to your CarePlus Hospital workspace.</p>
+            </div>
+
+            <button
+                id="doctorLogoutButton"
+                class="logout-btn"
+                type="button">
+                Logout
+            </button>
+        </header>
+
+        <section id="overview" class="welcome-card">
+
+            <h2>Welcome, Dr. <span id="doctorName">Loading...</span></h2>
+
+            <p>
+                Manage your professional information and view your
+                hospital appointments here.
+            </p>
+
+        </section>
+
+        <section id="profile">
+
+            <h2 class="section-title">My Profile</h2>
+
+            <div class="profile-grid">
+
+                <div class="profile-card">
+                    <p>Doctor ID</p>
+                    <h3 id="doctorId">Loading...</h3>
+                </div>
+
+                <div class="profile-card">
+                    <p>Email Address</p>
+                    <h3 id="doctorEmail">Loading...</h3>
+                </div>
+
+                <div class="profile-card">
+                    <p>Phone Number</p>
+                    <h3 id="doctorPhone">Loading...</h3>
+                </div>
+
+                <div class="profile-card">
+                    <p>Specialization</p>
+                    <h3 id="doctorSpecialization">Loading...</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- APPOINTMENTS -->
+
+        <section id="appointments" class="appointments">
+
+            <div class="appointment-header">
+                <h2 class="section-title">My Appointments</h2>
+
+                <button
+                    type="button"
+                    id="refreshAppointmentsButton"
+                    class="refresh-btn">
+                    Refresh Appointments
+                </button>
+            </div>
+
+            <p
+                id="appointmentsMessage"
+                class="appointment-message"
+                aria-live="polite">
+                Loading appointments...
+            </p>
+
+            <div
+                id="appointmentsList"
+                class="appointment-list">
+            </div>
+
+        </section>
+
+        <p id="doctorDashboardMessage" aria-live="polite"></p>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePlus Hospital | Hospital Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f7fb;
+            color: #243447;
+        }
+
+        header {
+            background: #087f8c;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 15px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+            background: linear-gradient(135deg, #e0f7fa, #f1f7fb);
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #087f8c;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: auto;
+            color: #526575;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 13px 28px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .roles {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .roles h2 {
+            font-size: 30px;
+            color: #087f8c;
+            margin-bottom: 12px;
+        }
+
+        .roles > p {
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .role-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .role-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .role-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .role-card h3 {
+            color: #087f8c;
+            margin-bottom: 12px;
+        }
+
+        .role-card p {
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 50px;
+        }
+
+        .role-card button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .role-card button:hover,
+        .hero button:hover {
+            background: #05636d;
+        }
+
+        .about {
+            background: white;
+            padding: 45px 10%;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #087f8c;
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #075b64;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+
+        <div class="logo">
+            CarePlus Hospital
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#roles">Login</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Welcome Section -->
+    <section class="hero" id="home">
+
+        <h1>Welcome to CarePlus Hospital</h1>
+
+        <p>
+            Your health, our priority.
+            CarePlus Hospital provides a convenient platform
+            for patients, doctors and hospital administrators
+            to manage healthcare services efficiently.
+        </p>
+
+        <button onclick="document.getElementById('roles').scrollIntoView({behavior:'smooth'})">
+            Get Started
+        </button>
+
+    </section>
+
+
+    <!-- Login Role Selection -->
+    <section class="roles" id="roles">
+
+        <h2>Access Your Account</h2>
+
+        <p>Select your role to continue to the hospital management system.</p>
+
+        <div class="role-container">
+
+            <!-- Patient -->
+            <div class="role-card">
+
+                <div class="role-icon">🧑‍⚕️</div>
+
+                <h3>Patient</h3>
+
+                <p>
+                    Register, manage your profile
+                    and view your appointments.
+                </p>
+
+                <button onclick="window.location.href='patient.html'">
+                    Patient Login
+                </button>
+
+            </div>
+
+
+            <!-- Doctor -->
+            <div class="role-card">
+
+                <div class="role-icon">👨‍⚕️</div>
+
+                <h3>Doctor</h3>
+
+                <p>
+                    Access appointments and
+                    manage patient information.
+                </p>
+
+                <button onclick="window.location.href='doctor.html'">
+                    Doctor Login
+                </button>
+
+            </div>
+
+
+            <!-- Admin / Staff -->
+            <div class="role-card">
+
+                <div class="role-icon">🏥</div>
+
+                <h3>Admin / Staff</h3>
+
+                <p>
+                    Manage hospital operations,
+                    doctors, patients and appointments.
+                </p>
+
+                <button onclick="window.location.href='admin.html'">
+                    Admin / Staff Login
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About CarePlus Hospital</h2>
+
+        <p>
+            CarePlus Hospital Management System is designed
+            to simplify hospital administration and improve
+            healthcare management. It provides separate
+            access for patients, doctors and administrators
+            through a centralized platform.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 CarePlus Hospital.
+            All Rights Reserved.
+        </p>
+
+        <p>Designed for better healthcare management.</p>
+
+    </footer>
+
+</body>
+</html>

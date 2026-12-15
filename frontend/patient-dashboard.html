@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | CarePlus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>CarePlus Hospital</h1>
+            <p>Patient Portal</p>
+        </div>
+
+        <button id="logoutButton" class="logout-btn">
+            Logout
+        </button>
+    </header>
+
+    <main class="dashboard-container" id="patientDashboard">
+
+        <section class="welcome-card">
+            <h2>Welcome, <span id="patientName">Loading...</span>!</h2>
+            <p>Welcome to your personal patient dashboard.</p>
+        </section>
+
+        <h2 class="section-heading">My Profile</h2>
+
+        <section class="profile-grid">
+            <div class="profile-card">
+                <span>Patient ID</span>
+                <h3 id="patientId">Loading...</h3>
+            </div>
+
+            <div class="profile-card">
+                <span>Full Name</span>
+                <h3 id="profileName">Loading...</h3>
+            </div>
+
+            <div class="profile-card">
+                <span>Email Address</span>
+                <h3 id="patientEmail">Loading...</h3>
+            </div>
+
+            <div class="profile-card">
+                <span>Phone Number</span>
+                <h3 id="patientPhone">Loading...</h3>
+            </div>
+
+            <div class="profile-card">
+                <span>Date of Birth</span>
+                <h3 id="patientDob">Loading...</h3>
+            </div>
+
+            <div class="profile-card">
+                <span>Gender</span>
+                <h3 id="patientGender">Loading...</h3>
+            </div>
+        </section>
+
+        <!-- BOOK APPOINTMENT -->
+
+        <h2 class="section-heading">Book an Appointment</h2>
+
+        <section class="profile-card">
+            <form id="appointmentForm">
+
+                <label for="appointmentDoctor">Select Doctor</label>
+                <select id="appointmentDoctor" required>
+                    <option value="">Loading doctors...</option>
+                </select>
+
+                <br><br>
+
+                <label for="appointmentDate">Appointment Date</label>
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required
+                >
+
+                <br><br>
+
+                <label for="appointmentTime">Appointment Time</label>
+                <input
+                    type="time"
+                    id="appointmentTime"
+                    required
+                >
+
+                <br><br>
+
+                <label for="appointmentReason">Reason for Appointment</label>
+                <textarea
+                    id="appointmentReason"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Briefly describe the reason for your appointment"
+                    required
+                ></textarea>
+
+                <br><br>
+
+                <button type="submit" class="login-btn">
+                    Book Appointment
+                </button>
+
+                <p id="appointmentFormMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- PATIENT APPOINTMENTS -->
+
+        <h2 class="section-heading">My Appointments</h2>
+
+        <section class="profile-card">
+            <button
+                type="button"
+                id="refreshPatientAppointments"
+                class="refresh-btn"
+            >
+                Refresh Appointments
+            </button>
+
+            <p id="patientAppointmentsMessage" aria-live="polite"></p>
+
+            <div id="patientAppointmentsList"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

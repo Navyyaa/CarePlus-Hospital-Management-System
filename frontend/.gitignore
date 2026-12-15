@@ -1,0 +1,13 @@
+
+# Secret configuration
+.env
+
+# Compiled C++ files
+*.exe
+*.o
+
+# Temporary files
+*.tmp
+
+# VS Code settings
+.vscode/

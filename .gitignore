@@ -1,0 +1,18 @@
+
+.env
+reset_password
+reset_password.cpp
+backend/hospital
+backend/hospital.exe
+backend/create_doctor
+.env.*
+!.env.example
+
+*.log
+
+# Backup files
+*.backup
+*.patient-backup
+
+# Old sample backend
+frontend/backend/main.cpp
