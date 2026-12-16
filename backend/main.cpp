@@ -1568,12 +1568,20 @@ server.Post("/api/doctor/appointments/status",
     return 1;
 }
 
-    std::cout << "----------------------------------" << std::endl;
-    std::cout << "CAREPLUS HOSPITAL SERVER STARTED" << std::endl;
-    std::cout << "Website: http://localhost:8080" << std::endl;
-    std::cout << "----------------------------------" << std::endl;
+    const char* portEnv = std::getenv("PORT");
 
-    server.listen("0.0.0.0", 8080);
+int port = 8080;
+
+if (portEnv != nullptr) {
+    port = std::stoi(portEnv);
+}
+
+std::cout << "----------------------------------" << std::endl;
+std::cout << "CAREPLUS HOSPITAL SERVER STARTED" << std::endl;
+std::cout << "Server running on port: " << port << std::endl;
+std::cout << "----------------------------------" << std::endl;
+
+server.listen("0.0.0.0", port);
 
     return 0;
 }
