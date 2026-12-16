@@ -5,7 +5,10 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y \
+# Switch to a different Ubuntu mirror
+RUN sed -i 's|archive.ubuntu.com/ubuntu|azure.archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources \
+    && apt-get update \
+    && apt-get install -y \
     g++ \
     make \
     ca-certificates \
